@@ -642,7 +642,7 @@ a {
   height: 12px;
   border-radius: 999px;
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--metric-accent), black 28%), color-mix(in srgb, var(--metric-accent), white 14%));
+    linear-gradient(90deg, color-mix(in srgb, var(--metric-accent, var(--brand)), black 28%), color-mix(in srgb, var(--metric-accent, var(--brand)), white 14%));
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
   transform: rotate(42deg);
   transform-origin: 0 50%;

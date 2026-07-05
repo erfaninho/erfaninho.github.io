@@ -105,6 +105,7 @@ describe("hero metric magnifier", () => {
     assert.match(stylesSource, /\.heroMetric\s*\{[\s\S]*cursor: none;/);
     assert.match(stylesSource, /\.metricLens\s*\{[\s\S]*isolation: isolate;/);
     assert.match(stylesSource, /\.metricLens::before\s*\{[\s\S]*z-index: 0;/);
+    assert.match(stylesSource, /\.metricLens::before\s*\{[\s\S]*var\(--metric-accent, var\(--brand\)\)/);
     assert.match(stylesSource, /\.metricLensViewport\s*\{[\s\S]*z-index: 1;/);
     assert.match(stylesSource, /\.metricLens::after\s*\{[\s\S]*z-index: 2;/);
   });
