@@ -1,30 +1,23 @@
 import { content } from "../../content";
-import HomeCard from "../HomeCard";
 import Reveal from "../Reveal";
-import { GraduationCap } from "lucide-react";
 
 export default function StudiesCard() {
   return (
-    <HomeCard
-      id="studies"
-      title="Studies"
-      subtitle="Education and focus areas"
-      icon={<GraduationCap size={24} />}
-    >
-      <div className="stack">
-        {content.studies.map((s) => (
-          <Reveal key={`${s.title}-${s.place}`} className="card cardCompact">
-            <div className="row">
-              <div className="stack tight">
-                <h3 className="h3">{s.title}</h3>
-                <div className="muted">{s.place}</div>
-              </div>
-              <div className="muted">{s.period}</div>
-            </div>
-            {s.details ? <p className="muted">{s.details}</p> : null}
-          </Reveal>
-        ))}
+    <section id="studies" className="chapter studiesSection">
+      <div className="container">
+        <Reveal className="sectionHeading"><h2 className="sectionTitle">Beyond the code.</h2>
+          <p>Engineering foundations.<br />An interest in human perception.</p>
+        </Reveal>
+        <div className="studiesGrid">
+          {content.studies.map((study) => (
+            <Reveal as="article" className="study" key={study.title}>
+              <h3>{study.title}</h3><p className="studyPlace">{study.place}</p>
+              <p className="studyPeriod">{study.period}</p>
+              <p>{study.details}</p>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </HomeCard>
+    </section>
   );
 }

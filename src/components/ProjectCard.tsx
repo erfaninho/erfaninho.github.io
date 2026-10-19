@@ -1,62 +1,41 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../content";
 import { publicUrl } from "../lib/publicUrl";
-import Reveal from "./Reveal";
-import { ExternalLink } from "lucide-react";
+import { projectSlug } from "../lib/projects";
 
-type Props = { project: Project };
-
-export default function ProjectCard({ project }: Props) {
+export default function ProjectCard({ project }: { project: Project }) {
+  const destination = "/work/" + projectSlug(project.name);
   return (
-    <Reveal as="article" className="card projectCard">
-      <div className="projectRow">
-        <img
-          className="projectThumb"
-          src={publicUrl(project.thumbUrl || "placeholders/project.svg")}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-
-        <div className="projectMeta">
-          <div className="cardTop projectCardTop">
-            <h3 className="h3">{project.name}</h3>
-            <div className="pillRow" aria-label="Tags">
-              {project.tags.map((t) => (
-                <span key={t} className="pill">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <p className="muted">{project.summary}</p>
-
-          <div className="projectEvidence">
-            <div>
-              <span>Role</span>
-              <strong>{project.role}</strong>
-            </div>
-            <div>
-              <span>Outcome</span>
-              <strong>{project.outcome}</strong>
-            </div>
-          </div>
-
-          <ul className="projectHighlights">
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-
-          <div className="cardLinks projectCardLinks">
-            {project.links.map((l) => (
-              <a key={l.href} className="link" href={l.href} target="_blank" rel="noreferrer">
-                {l.label} <ExternalLink size={14} />
-              </a>
-            ))}
+    <div className="workCardFrame">
+    <article className="workCard" data-category={project.category} data-guide-project={projectSlug(project.name)}>
+      <header className="workCardHeader">
+        <h3 className="workTitle"><Link to={destination}>{project.name}</Link></h3>
+        <span className="workCategory">{project.category}</span>
+      </header>
+      <div className="workCardBody">
+        <figure className="workFigure">
+          <Link className="workImageLink" to={destination} aria-label={"Read about " + project.name}>
+            <img className="workImage" src={publicUrl(project.thumbUrl)} alt={project.imageCaption}
+              width={1586} height={992} loading="lazy" />
+          </Link><figcaption>{project.imageCaption}</figcaption>
+        </figure>
+        <div className="workCopy">
+          <p className="workSummary">{project.summary}</p>
+          <p className="workOutcome">{project.outcome}</p>
+          <p className="workTechnologies">{project.tags.join(" · ")}</p>
+          <div className="workActions">
+            <Link className="textLink workReadLink" to={destination}>
+              Explore the project <ArrowUpRight size={19} aria-hidden="true" />
+            </Link>
+            {project.links[0] ? <a className="textLink workVisitLink" href={project.links[0].href}
+              aria-label={"Visit " + project.name + " website"} target="_blank" rel="noreferrer">
+              Website <ArrowUpRight size={16} aria-hidden="true" />
+            </a> : null}
           </div>
         </div>
       </div>
-    </Reveal>
+    </article>
+    </div>
   );
 }

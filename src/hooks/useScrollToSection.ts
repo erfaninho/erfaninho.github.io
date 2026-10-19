@@ -2,13 +2,18 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 export function scrollToSection(id: string) {
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+  if (id === "top") {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
   const el = document.getElementById(id);
   if (!el) return;
 
   const header = document.querySelector<HTMLElement>(".header");
   const offset = (header?.offsetHeight ?? 0) + 18;
   const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  window.scrollTo({ top: Math.max(0, top), behavior });
 }
 
 export function scrollToSectionSoon(id: string) {
@@ -27,11 +32,11 @@ export default function useScrollToSectionParam(param = "s") {
     if (!target) return;
 
     if (target === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToSection("top");
       return;
     }
 
     const raf = requestAnimationFrame(() => scrollToSection(target));
     return () => cancelAnimationFrame(raf);
-  }, [location.search, param]);
+  }, [location.key, location.search, param]);
 }

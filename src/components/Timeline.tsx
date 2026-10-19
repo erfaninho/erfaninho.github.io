@@ -1,36 +1,17 @@
 import type { WorkExperience } from "../content";
-import { publicUrl } from "../lib/publicUrl";
 import Reveal from "./Reveal";
 
-type Props = {
-  items: WorkExperience[];
-};
-
-export default function Timeline({ items }: Props) {
+export default function Timeline({ items }: { items: WorkExperience[] }) {
   return (
-    <ol className="timeline" aria-label="Work experience timeline">
+    <ol className="experienceList" aria-label="Work experience">
       {items.map((item) => (
-        <li key={`${item.title}-${item.company}-${item.period}`} className="timelineItem">
-          <Reveal className="timelineCard card" requireScroll>
-            <img
-              className="timelineImage"
-              src={publicUrl(item.imageUrl)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="timelineContent">
-              <div className="timelineTop">
-                <div className="stack tight">
-                  <h3 className="h3">{item.title}</h3>
-                  <div className="muted">{item.company}</div>
-                </div>
-                <div className="muted">{item.period}</div>
-              </div>
-              <p className="muted">{item.summary}</p>
-            </div>
-          </Reveal>
-        </li>
+        <Reveal as="li" key={item.company + item.period} className="experienceEntry">
+          <div className="experienceTop">
+            <h3>{item.company}</h3>{item.period ? <span className="experiencePeriod">{item.period}</span> : null}
+          </div>
+          <p className="experienceRole">{item.title}{item.location ? <span>{item.location}</span> : null}</p>
+          <p className="experienceSummary">{item.summary}</p>
+        </Reveal>
       ))}
     </ol>
   );

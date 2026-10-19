@@ -3,7 +3,6 @@ import { config } from "../config";
 import { copyText } from "../lib/copy";
 import Reveal from "./Reveal";
 
-const API_KEY = "AIzaSyDPKmTBJQsY4uZInhLGhvyFKpWi7MP0GvA";
 
 type ParsedItem = {
   index: number;
@@ -72,6 +71,7 @@ function parseResponseShape(data: any): ParsedResponse {
 }
 
 export default function ApiCaller() {
+  const [apiKey, setApiKey] = useState("");
   const models = config.apiCaller.models;
   const [model, setModel] = useState(models[0] ?? "");
   const [endpoint, setEndpoint] = useState(() =>
@@ -112,6 +112,11 @@ export default function ApiCaller() {
       return;
     }
 
+    if (!apiKey.trim()) {
+      setError("Enter an API key for this request.");
+      return;
+    }
+
     const payload = {
       contents: [{ parts: [{ text: prompt.trim() }] }],
     };
@@ -121,7 +126,7 @@ export default function ApiCaller() {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
-          "x-goog-api-key": API_KEY,
+          "x-goog-api-key": apiKey.trim(),
           "content-type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -155,6 +160,13 @@ export default function ApiCaller() {
       </div>
 
       <Reveal as="form" className="card form" onSubmit={onSubmit}>
+        <label className="field">
+          <span className="label">API key</span>
+          <input className="input" type="password" value={apiKey}
+            onChange={(event) => setApiKey(event.target.value)}
+            autoComplete="off" placeholder="Your API key" required />
+          <span className="muted apiHint">Used for this request and never saved.</span>
+        </label>
         <label className="field">
           <span className="label">Model</span>
           <select className="select" value={model} onChange={(e) => setModel(e.target.value)}>

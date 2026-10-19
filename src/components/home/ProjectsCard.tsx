@@ -1,32 +1,71 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content } from "../../content";
-import HomeCard from "../HomeCard";
+import { projectSlug } from "../../lib/projects";
 import ProjectCard from "../ProjectCard";
-import TagFilter from "../TagFilter";
-import { Rocket } from "lucide-react";
+import Reveal from "../Reveal";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+const filters = ["All work", "Analytics", "Mobile", "Platforms"];
 
 export default function ProjectsCard() {
-  const allTags = useMemo(() => {
-    const set = new Set<string>();
-    for (const p of content.projects) for (const t of p.tags) set.add(t);
-    return ["all", ...Array.from(set).sort()];
-  }, []);
-
-  const [activeTag, setActiveTag] = useState("all");
-
-  const visibleProjects = useMemo(() => {
-    if (activeTag === "all") return content.projects;
-    return content.projects.filter((p) => p.tags.includes(activeTag));
-  }, [activeTag]);
-
+  const [active, setActive] = useState("All work");
+  const section = useRef<HTMLElement>(null);
+  const projects = useMemo(() => content.projects.filter((project) => project.featured &&
+    (active === "All work" || project.category === active)), [active]);
+  const otherWork = content.projects.filter((project) => !project.featured);
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>(".workCard", section.current!);
+      cards.forEach((card, index) => {
+        const next = cards[index + 1];
+        if (!next) return;
+        ScrollTrigger.create({
+          trigger: card, start: "top 104px", endTrigger: next, end: "top 180px",
+          pin: true, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
+        });
+        gsap.to(card, {
+          scale: 0.94, transformOrigin: "center top", ease: "none",
+          scrollTrigger: { trigger: next, start: "top 90%", end: "top 180px", scrub: true, invalidateOnRefresh: true },
+        });
+      });
+    });
+    return () => media.revert();
+  }, { scope: section, dependencies: [active], revertOnUpdate: true });
   return (
-    <HomeCard id="projects" title="Selected Work" subtitle="Projects with technical context" icon={<Rocket size={24} />}>
-      <TagFilter tags={allTags} active={activeTag} onChange={setActiveTag} />
-      <div className="projectsList">
-        {visibleProjects.map((p) => (
-          <ProjectCard key={p.name} project={p} />
-        ))}
+    <section ref={section} id="projects" className="chapter workSection">
+      <div className="container">
+        <Reveal className="sectionHeading workHeading">
+          <h2 className="sectionTitle">Selected work.</h2>
+          <p>Different problems.<br />The same attention to the system.</p>
+        </Reveal>
+        <div className="workFilters" role="group" aria-label="Filter projects by discipline">
+          {filters.map((filter) => (
+            <button type="button" key={filter} className={"workFilter " + (active === filter ? "isActive" : "")}
+              aria-pressed={active === filter} aria-controls="project-results" onClick={() => setActive(filter)}>{filter}</button>
+          ))}
+        </div>
+        <p className="srOnly" role="status">{projects.length} {projects.length === 1 ? "project" : "projects"} shown.</p>
+        <div id="project-results" className="workList">
+          {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+        </div>
+        <Reveal className="otherWork">
+          <h3>More work.</h3>
+          <div className="workIndex">
+            {otherWork.map((project) => (
+              <Link className="workIndexLink" key={project.name} to={"/work/" + projectSlug(project.name)}>
+                <span>{project.name}</span><span className="workIndexCategory">{project.category}</span>
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </Reveal>
       </div>
-    </HomeCard>
+    </section>
   );
 }

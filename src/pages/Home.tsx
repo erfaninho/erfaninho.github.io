@@ -8,15 +8,9 @@ import StudiesCard from "../components/home/StudiesCard";
 
 export default function Home() {
   useScrollToSectionParam("s");
-
   return (
-    <main className="container page stack">
-      <HeroCard />
-      <OverviewCard />
-      <ProjectsCard />
-      <ExperienceCard />
-      <StudiesCard />
-      <SkillsCard />
+    <main id="main-content" tabIndex={-1} className="portfolioMain overflow-x-hidden w-full max-w-full">
+      <HeroCard /><OverviewCard /><ProjectsCard /><ExperienceCard /><StudiesCard /><SkillsCard />
     </main>
   );
 }
