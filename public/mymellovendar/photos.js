@@ -2,7 +2,7 @@
 // To change a caption, quote or date, edit notes.json and run: node build-photos.mjs
 
 export const photos = [
-  {"month":4,"day":7,"image":"photos/7-apr-1.jpg"},
+  {"month":4,"day":7,"image":"photos/7-apr-1.jpg","focus":"50% 0%"},
   {"month":4,"day":16,"image":"photos/16-apr-1.jpg"},
   {"month":4,"day":17,"image":"photos/17-apr-1.jpg"},
   {"month":4,"day":21,"image":"photos/21-apr-1.jpg"},
@@ -50,7 +50,7 @@ export const photos = [
   {"month":6,"day":7,"image":"photos/_DSC0686.JPG"},
   {"month":6,"day":7,"image":"photos/_DSC0689.JPG"},
   {"month":6,"day":7,"image":"photos/_DSC0690.JPG"},
-  {"month":6,"day":7,"image":"photos/_DSC0741.JPG"},
+  {"month":6,"day":7,"image":"photos/_DSC0741.JPG","focus":"50% 60%"},
   {"month":6,"day":7,"image":"photos/_DSC0742.JPG"},
   {"month":11,"day":4,"image":"photos/_DSC0886.JPG"},
   {"month":11,"day":4,"image":"photos/_DSC0891.JPG"},

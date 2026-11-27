@@ -63,6 +63,7 @@ Create `notes.json` in this folder. Keys are the exact filenames:
 - `caption`: small text over the bottom of the photo.
 - `alt`: a description for screen readers.
 - `date`: `YYYY-MM-DD`. Use it when a photo's date is missing or wrong.
+- `focus`: which part of the photo stays in the square thumbnail, as CSS `object-position`, for example `"50% 0%"` (top) or `"50% 60%"` (lower). The default is `"50% 30%"`, which keeps most faces in view. Use it when a face is cut off.
 
 Run `npm run photos` again after editing `notes.json`.
 

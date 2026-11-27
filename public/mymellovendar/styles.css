@@ -218,6 +218,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Where the square crop sits. Faces are usually near the top, so bias up. */
+  object-position: 50% 30%;
   animation: reveal 0.6s ease both;
 }
 
@@ -229,10 +231,13 @@ body {
   background: linear-gradient(to top, rgb(90 15 40 / 0.5), transparent 50%);
 }
 
+/* Day number sits at the bottom so it doesn't cover faces near the top. */
 .day.revealed .num {
+  top: auto;
+  bottom: 5px;
   z-index: 2;
   color: #fff;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
 }
 
 /* Album: stacked-card look for multi-photo days */
@@ -463,8 +468,8 @@ body {
 
 .thumb {
   flex: none;
-  width: 72px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
@@ -479,6 +484,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 30%;
   display: block;
 }
 
@@ -506,9 +512,10 @@ body {
     padding: 16px;
   }
 
+  /* Four larger columns on phones, so faces in the photos stay recognisable. */
   .days {
-    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 8px;
   }
 
   .stage {

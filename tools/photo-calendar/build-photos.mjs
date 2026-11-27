@@ -71,6 +71,7 @@ function main() {
       ...(note.caption && { caption: note.caption }),
       ...(note.quote && { quote: note.quote }),
       ...(note.alt && { alt: note.alt }),
+      ...(note.focus && { focus: note.focus }),
     });
   }
 

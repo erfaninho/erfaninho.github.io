@@ -115,6 +115,7 @@ function paint(cell, day, entries) {
     img.src = entries[0].image;
     img.alt = "";
     img.loading = "lazy";
+    if (entries[0].focus) img.style.objectPosition = entries[0].focus;
     children.push(img);
   }
 
@@ -181,6 +182,7 @@ function buildThumbs() {
     img.src = photo.image;
     img.alt = "";
     img.loading = "lazy";
+    if (photo.focus) img.style.objectPosition = photo.focus;
     button.append(img);
     button.addEventListener("click", () => showSlide(i));
     return button;
