@@ -1,0 +1,12 @@
+{
+  "name": "photo-calendar-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "resize": "node resize-photos.mjs",
+    "build": "node resize-photos.mjs && node build-photos.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}
