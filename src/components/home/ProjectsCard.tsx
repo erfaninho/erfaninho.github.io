@@ -20,19 +20,24 @@ export default function ProjectsCard() {
   const otherWork = content.projects.filter((project) => !project.featured);
   useGSAP(() => {
     const media = gsap.matchMedia();
+    // Desktop: the featured projects sit in a row that is pinned while the page scrolls,
+    // and the row slides sideways to reveal each project in turn.
     media.add("(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)", () => {
-      const cards = gsap.utils.toArray<HTMLElement>(".workCard", section.current!);
-      cards.forEach((card, index) => {
-        const next = cards[index + 1];
-        if (!next) return;
-        ScrollTrigger.create({
-          trigger: card, start: "top 104px", endTrigger: next, end: "top 180px",
-          pin: true, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
-        });
-        gsap.to(card, {
-          scale: 0.94, transformOrigin: "center top", ease: "none",
-          scrollTrigger: { trigger: next, start: "top 90%", end: "top 180px", scrub: true, invalidateOnRefresh: true },
-        });
+      const list = section.current!.querySelector<HTMLElement>("#project-results");
+      const track = list?.querySelector<HTMLElement>(".workTrack");
+      if (!list || !track) return;
+      const cards = gsap.utils.toArray<HTMLElement>(".workCardFrame", track);
+      if (cards.length < 2) return;
+      const distance = () => {
+        const last = cards[cards.length - 1]!;
+        return Math.max(0, last.offsetLeft + last.offsetWidth - list.clientWidth);
+      };
+      gsap.to(track, {
+        x: () => -distance(), ease: "none",
+        scrollTrigger: {
+          trigger: list, start: "center center", end: () => "+=" + distance(),
+          pin: list, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+        },
       });
     });
     return () => media.revert();
@@ -52,7 +57,9 @@ export default function ProjectsCard() {
         </div>
         <p className="srOnly" role="status">{projects.length} {projects.length === 1 ? "project" : "projects"} shown.</p>
         <div id="project-results" className="workList">
-          {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          <div className="workTrack">
+            {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          </div>
         </div>
         <Reveal className="otherWork">
           <h3>More work.</h3>

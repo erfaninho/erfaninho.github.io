@@ -12,9 +12,9 @@ export default function Footer() {
     <footer className={"footer " + (pathname === "/" ? "footerHome" : "")}>
       {pathname === "/" ? (
         <div className="container footerInvitation">
-          <Reveal><h2>Have a role<br />in mind?</h2></Reveal>
+          <Reveal><h2>Have something<br />ambitious in mind?</h2></Reveal>
           <Reveal className="footerInvitationCopy">
-            <p>Looking for a Python or full-stack developer? Let’s talk about your team and the systems you’re building.</p>
+            <p>Looking for an AI or full-stack engineer? Let’s talk about your team, your product, or the systems you’re building, whether that’s a role, a freelance build, or a consultancy.</p>
             <Link className="button buttonLight" to="/contact">Get in touch <ArrowUpRight size={19} aria-hidden="true" /></Link>
           </Reveal>
         </div>

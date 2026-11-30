@@ -92,7 +92,11 @@ main:focus { outline: none; }
 .heroTitle { font-size: var(--display-size); line-height: 1.02; letter-spacing: -0.06em; width: 100%; color: var(--heading); }
 .heroWordMask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .heroWord { display: block; }
-.heroRole { font-size: var(--sub-size); margin-top: 26px; letter-spacing: -0.02em; }
+.heroRole { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; margin-top: 26px; font-size: var(--sub-size); letter-spacing: -0.02em; }
+.heroRoleGroup { display: inline-flex; align-items: center; gap: 14px; }
+.heroRolePill { display: inline-block; padding: 8px 22px; border-radius: 999px; border: 1px solid var(--muted); color: var(--text); background: transparent; font-size: 0.8em; letter-spacing: -0.01em; white-space: nowrap; }
+.heroRolePillAccent { border-color: var(--strong); background: var(--strong); color: var(--contrast); font-weight: 600; }
+.heroRoleJoin { color: var(--muted); font-size: 0.9em; }
 .heroLead { max-width: 52ch; font-size: var(--body-size); margin-top: 16px; line-height: 1.55; }
 .heroActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .heroMedia { margin-top: 70px; }
@@ -126,6 +130,13 @@ main:focus { outline: none; }
 .workFilter.isActive { background: var(--strong); color: var(--contrast); }
 .workList { display: flex; flex-direction: column; gap: 48px; }
 .workCardFrame { min-width: 0; width: 100%; }
+/* On phones and tablets, and with reduced motion, the track is transparent and the cards stack. */
+.workTrack { display: contents; }
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .workList { position: relative; overflow: hidden; gap: 0; }
+  .workTrack { display: flex; gap: 64px; width: 100%; will-change: transform; }
+  .workTrack > .workCardFrame { flex: 0 0 100%; }
+}
 .workCard { position: relative; background: var(--paper); padding: 32px; transform-origin: center top; }
 .workCardHeader { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .workTitle { font-size: var(--sub-size); line-height: 1.15; }
@@ -194,6 +205,7 @@ main:focus { outline: none; }
 .projectCover { margin-top: 64px; }
 .projectCover img { width: 100%; max-height: 740px; object-fit: cover; }
 .projectPage[data-project="rastaar"] .projectCover img { max-height: none; }
+.projectCover iframe, .projectCover video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: var(--surface); }
 .projectDetails { background: var(--paper); }
 .projectDetailGrid { display: grid; grid-template-columns: 1fr 1.75fr; gap: 100px; }
 .projectDetails h2 { font-size: 32px; margin-bottom: 24px; }

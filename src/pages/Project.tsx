@@ -33,7 +33,15 @@ export default function Project() {
           <h1 className="pageTitle">{project.name}</h1><p className="projectLead">{project.summary}</p>
         </Reveal>
         <Reveal as="figure" className="projectCover">
-          <img src={publicUrl(project.thumbUrl)} alt={project.imageCaption} width={1586} height={992} {...{ fetchpriority: "high" }} />
+          {project.videoUrl ? (
+            /(youtube\.com|youtu\.be|vimeo\.com)/.test(project.videoUrl) ? (
+              <iframe src={project.videoUrl} title={project.name + " walkthrough video"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+            ) : (
+              <video src={publicUrl(project.videoUrl)} poster={publicUrl(project.thumbUrl)} controls preload="metadata" playsInline aria-label={project.name + " walkthrough video"} />
+            )
+          ) : (
+            <img src={publicUrl(project.thumbUrl)} alt={project.imageCaption} width={1586} height={992} {...{ fetchpriority: "high" }} />
+          )}
           <figcaption>{project.imageCaption}</figcaption>
         </Reveal>
       </div>

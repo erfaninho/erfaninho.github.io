@@ -3,6 +3,7 @@ export type Project = {
   name: string; category: string; featured: boolean; imageCaption: string;
   summary: string; thumbUrl: string; tags: string[]; links: ProjectLink[];
   role: string; outcome: string; highlights: string[];
+  videoUrl?: string; videoCaption?: string;
 };
 export type Study = { title: string; place: string; period: string; details?: string };
 export type SkillGroup = { name: string; description: string; items: string[] };
@@ -10,7 +11,7 @@ export type WorkExperience = {
   title: string; company: string; location: string; period: string; summary: string; imageUrl: string;
 };
 type PortfolioContent = {
-  hero: { headline: string; role: string; subheadline: string; overview: string };
+  hero: { headline: string; role: string; roleParts: string[]; subheadline: string; overview: string };
   about: { title: string; bullets: string[] };
   studies: Study[]; skills: SkillGroup[]; workExperience: WorkExperience[]; projects: Project[];
 };
@@ -18,9 +19,10 @@ type PortfolioContent = {
 export const content: PortfolioContent = {
   "hero": {
     "headline": "Erfan Echresh",
-    "role": "Python developer. Full-stack builder.",
+    "role": "Full-stack software engineer and AI engineer.",
+    "roleParts": ["Full-stack software engineer", "AI engineer"],
     "subheadline": "Building useful software for complex systems.",
-    "overview": "I build Django systems and React interfaces that turn complex requirements into software people can use."
+    "overview": "I design and build AI-powered products and the full-stack systems behind them, turning complex requirements into software people can rely on and enjoy using."
   },
   "about": {
     "title": "A systems thinker.",
@@ -147,6 +149,7 @@ export const content: PortfolioContent = {
   "projects": [
     {
       "name": "Motion Dynamics",
+      "videoUrl": "videos/motion-dynamics.mp4",
       "category": "Analytics",
       "featured": true,
       "imageCaption": "Motion Dynamics reporting interface",
@@ -175,6 +178,7 @@ export const content: PortfolioContent = {
     },
     {
       "name": "Teknik",
+      "videoUrl": "videos/teknik.mp4",
       "category": "Mobile",
       "featured": true,
       "imageCaption": "Tennis serve study · Project illustration",
@@ -205,6 +209,7 @@ export const content: PortfolioContent = {
     },
     {
       "name": "Rastaar",
+      "videoUrl": "videos/rastaar.mp4",
       "category": "Platforms",
       "featured": true,
       "imageCaption": "Seller dashboard · Illustrative interface",
@@ -233,6 +238,7 @@ export const content: PortfolioContent = {
     },
     {
       "name": "E-Commerce Platform",
+      "videoUrl": "videos/e-commerce-platform.mp4",
       "category": "Commerce",
       "featured": false,
       "imageCaption": "Commerce project · Concept visual",
@@ -255,6 +261,7 @@ export const content: PortfolioContent = {
     },
     {
       "name": "Reservation System",
+      "videoUrl": "videos/reservation-system.mp4",
       "category": "Automation",
       "featured": false,
       "imageCaption": "Booking project · Concept visual",
@@ -277,6 +284,7 @@ export const content: PortfolioContent = {
     },
     {
       "name": "Medical Data DApp",
+      "videoUrl": "videos/medical-data-dapp.mp4",
       "category": "Research",
       "featured": false,
       "imageCaption": "Medical data project · Concept visual",

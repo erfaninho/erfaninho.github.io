@@ -34,7 +34,14 @@ export default function HeroCard() {
             <span key={word}><span className="heroWordMask"><span className="heroWord" data-hero-word>{word}</span></span>{index < words.length - 1 ? " " : ""}</span>
           ))}
         </h1>
-        <p className="heroRole" data-hero-reveal>{content.hero.role}</p>
+        <p className="heroRole" data-hero-reveal aria-label={content.hero.role}>
+          {content.hero.roleParts.map((part, index, parts) => (
+            <span key={part} className="heroRoleGroup" aria-hidden="true">
+              <span className={"heroRolePill" + (index === parts.length - 1 ? " heroRolePillAccent" : "")}>{part}</span>
+              {index < parts.length - 1 ? <span className="heroRoleJoin">+</span> : null}
+            </span>
+          ))}
+        </p>
         <p className="heroLead" data-hero-reveal>{content.hero.overview}</p>
         <div className="heroActions" data-hero-reveal>
           <Link className="button" to="/?s=projects" onClick={() => scrollToSectionSoon("projects")}>
